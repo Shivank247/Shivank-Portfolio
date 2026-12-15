@@ -1,0 +1,3 @@
+export const createMessage=(db,m)=>db.query('INSERT INTO contact_messages(name,email,subject,message) VALUES($1,$2,$3,$4) RETURNING id',[m.name,m.email,m.subject,m.message]).then(r=>r.rows[0]);
+export const listMessages=db=>db.query('SELECT id::text AS id,name,email,subject,message,is_read AS "isRead",created_at AS "createdAt" FROM contact_messages ORDER BY created_at DESC').then(r=>r.rows);
+export const updateMessage=(db,id,isRead)=>db.query('UPDATE contact_messages SET is_read=$2 WHERE id=$1 RETURNING id::text AS id,name,email,subject,message,is_read AS "isRead",created_at AS "createdAt"',[id,isRead]).then(r=>r.rows[0]);

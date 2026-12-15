@@ -1,3 +1,9 @@
 # API contract
-Implemented starter: GET /api/health (200 or 503); GET /api/profile (profile JSON); GET /api/projects (published project array from PostgreSQL).
-Planned: GET /api/projects/:slug (published only); POST /api/contact (201, validated, rate-limited); POST /api/admin/login; POST /api/admin/logout; GET /api/admin/session; GET/POST /api/admin/projects; PATCH/DELETE /api/admin/projects/:slug; GET /api/admin/messages; PATCH /api/admin/messages/:id. Admin endpoints require server-side authorization except login. Standard errors: {error:string}; 400 validation, 401 unauthenticated, 403 unauthorized, 404 missing, 409 conflict, 429 limited. Document session and CSRF decisions. Keep existing public API compatible.
+
+Public: `GET /api/health`, `GET /api/profile`, `GET /api/projects`, and `GET /api/projects/:slug`. Project responses contain `slug,title,summary,description,role,stack,githubUrl,liveUrl,featured`; collection results are arrays and exclude drafts.
+
+Contact: `POST /api/contact` accepts `{name,email,subject,message}` and returns `201 {id}` only after persistence.
+
+Admin: `POST /api/admin/login`, `GET /api/admin/session`, `POST /api/admin/logout`, `GET/POST /api/admin/projects`, `PATCH/DELETE /api/admin/projects/:slug`, `GET /api/admin/messages`, and `PATCH /api/admin/messages/:id` are implemented. Protected mutations require the HTTP-only session cookie, trusted `Origin`, and `X-CSRF-Token` returned by the session route.
+
+Errors are `{error:string}` using 400 validation, 401 unauthenticated/invalid credentials, 403 origin/CSRF failure, 404 missing resource, 409 duplicate slug, 413 body too large, 429 rate limit, 500 unexpected error, and 503 unavailable health dependency.
