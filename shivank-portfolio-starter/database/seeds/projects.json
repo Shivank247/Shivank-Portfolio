@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "ai-college-os",
+    "title": "AI College OS",
+    "summary": "Role-based college management platform for students, faculty and administrators.",
+    "description": "Academic modules for attendance, assignments, submissions, grades, notices and timetables; protected dashboards and AI-assistant interface.",
+    "role": "Full-stack development",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "JWT"
+    ],
+    "githubUrl": null,
+    "liveUrl": null,
+    "featured": true,
+    "sortOrder": 1
+  },
+  {
+    "slug": "artisan-ai",
+    "title": "ARTISAN AI (Karigar AI)",
+    "summary": "AI-assisted marketplace helping artisans list products and reach customers.",
+    "description": "Coordinated a six-member team; designed an image-to-catalogue and price suggestion workflow and contributed to integration and testing.",
+    "role": "Team lead, architecture and integration",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "AI"
+    ],
+    "githubUrl": "https://github.com/Shivank247/ARTISAN-AI",
+    "liveUrl": "https://artisan-ai-xi.vercel.app/",
+    "featured": true,
+    "sortOrder": 2
+  },
+  {
+    "slug": "mirror-ai",
+    "title": "MIRROR//AI",
+    "summary": "Hackathon team project with an interactive future-self simulation.",
+    "description": "Contributed deterministic game-state logic and integration contracts.",
+    "role": "Game engine and integration (team project)",
+    "stack": [
+      "React",
+      "Vite",
+      "Node.js",
+      "Babylon.js"
+    ],
+    "githubUrl": "https://github.com/Shivank247/MIRROR-AI",
+    "liveUrl": null,
+    "featured": true,
+    "sortOrder": 3
+  },
+  {
+    "slug": "aqi-tracker",
+    "title": "AQI Tracker Website",
+    "summary": "Air-quality monitoring and analysis using API data.",
+    "description": "Collected air-quality and particulate matter data and used Pandas for cleaning and analysis.",
+    "role": "Development and data analysis",
+    "stack": [
+      "Python",
+      "Pandas",
+      "External APIs"
+    ],
+    "githubUrl": null,
+    "liveUrl": null,
+    "featured": false,
+    "sortOrder": 4
+  }
+]

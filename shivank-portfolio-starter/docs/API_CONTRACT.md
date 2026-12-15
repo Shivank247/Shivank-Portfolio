@@ -1,0 +1,3 @@
+# API contract
+Implemented starter: GET /api/health (200 or 503); GET /api/profile (profile JSON); GET /api/projects (published project array from PostgreSQL).
+Planned: GET /api/projects/:slug (published only); POST /api/contact (201, validated, rate-limited); POST /api/admin/login; POST /api/admin/logout; GET /api/admin/session; GET/POST /api/admin/projects; PATCH/DELETE /api/admin/projects/:slug; GET /api/admin/messages; PATCH /api/admin/messages/:id. Admin endpoints require server-side authorization except login. Standard errors: {error:string}; 400 validation, 401 unauthenticated, 403 unauthorized, 404 missing, 409 conflict, 429 limited. Document session and CSRF decisions. Keep existing public API compatible.

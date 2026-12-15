@@ -1,0 +1,55 @@
+{
+  "name": "Shivank Singh",
+  "headline": "Full-Stack Developer | AI & ML Student",
+  "location": "Noida, Uttar Pradesh, India",
+  "summary": "Third-year B.Tech CSE (AI & ML) student building full-stack applications with React, Node.js, Express and PostgreSQL. Interested in software engineering and AI/ML internships.",
+  "education": {
+    "institution": "MGM College of Engineering & Technology, Noida",
+    "university": "AKTU",
+    "degree": "B.Tech CSE (AI & ML)",
+    "period": "2024–2028",
+    "cgpa": "7.9/10"
+  },
+  "links": {
+    "github": "https://github.com/Shivank247",
+    "linkedin": "https://www.linkedin.com/in/shivank-singh-ai/"
+  },
+  "skills": {
+    "Languages": [
+      "JavaScript",
+      "Python",
+      "Java",
+      "C"
+    ],
+    "Frontend": [
+      "React",
+      "Vite",
+      "HTML",
+      "CSS",
+      "Tailwind CSS"
+    ],
+    "Backend": [
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "JWT authentication"
+    ],
+    "Database": [
+      "PostgreSQL",
+      "Prisma"
+    ],
+    "Data fundamentals": [
+      "NumPy",
+      "Pandas"
+    ],
+    "Tools": [
+      "Git",
+      "GitHub",
+      "VS Code"
+    ]
+  },
+  "achievements": [
+    "Cleared NDA written examination",
+    "Participated in college-level hackathons"
+  ]
+}

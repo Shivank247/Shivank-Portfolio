@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS projects (
+  slug TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL,
+  description TEXT NOT NULL, role TEXT NOT NULL, stack TEXT[] NOT NULL DEFAULT '{}',
+  github_url TEXT, live_url TEXT, featured BOOLEAN NOT NULL DEFAULT false,
+  published BOOLEAN NOT NULL DEFAULT false, sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name TEXT NOT NULL, email TEXT NOT NULL, subject TEXT NOT NULL, message TEXT NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT false, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

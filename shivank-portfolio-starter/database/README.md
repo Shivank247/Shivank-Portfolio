@@ -1,0 +1,2 @@
+# PostgreSQL
+Use a dedicated portfolio database (local or Neon). Copy backend/.env.example to backend/.env and set DATABASE_URL. From repo root run `npm run db:migrate` then `npm run db:seed`. Seeds contain real profile/project descriptions, not invented metrics. Profile is currently JSON; projects are read from PostgreSQL. Contact table exists but contact APIs are planned. Do not edit applied migrations; add numbered SQL files. Never run destructive operations on a production database.
