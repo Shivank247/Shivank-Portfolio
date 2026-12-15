@@ -1,33 +1,12 @@
-# Frontend verification report
+# Frontend verification — v1.0.0
 
-Date: 2026-12-15 (Asia/Kolkata)
+Release review: 2026-12-15 (Asia/Kolkata).
 
-## Implemented frontend scope
+- The owner reports that 22 manual production functionality checks passed. Their individual steps and results were not independently reproduced in this review.
+- `npm run test -w frontend`: 4 tests passed (filtering, URL/slug safety, contact validation and technology categories).
+- `npm run build -w frontend`: passed with Vite 6.4.6; 1,610 modules transformed. Initial sandboxed execution was denied access to a parent directory; the approved unsandboxed build passed.
+- The live homepage and `/recruiter` returned HTTP 200. The Vercel `/api/projects` route returned HTTP 200 with JSON, and proxied `/api/health` returned HTTP 200 with `{"status":"ok"}`.
+- Browser automation was not available in the previous frontend review. Automated interactive, viewport, keyboard, password-toggle and theme coverage has not been established. No Lighthouse, contrast audit or performance score is claimed.
+- The seeded ARTISAN AI live demo URL returned HTTP 404 in this review; its GitHub URL returned 200. LinkedIn returned 999, which does not establish whether the profile is valid. Owner review is needed.
 
-- Signature Hybrid public portfolio: persistent dark/light themes, floating responsive navigation, command palette, canvas-based rotatable engineering visualization, project bento grid, case-study routes, skills constellation, recruiter print view, contact form, loading/error/empty states, and 404 route.
-- Owner control-centre UI: session check, login form, dashboard, project editor, publication/featured/order controls, deletion confirmation, message read state, logout, and unavailable-endpoint handling. It uses cookie credentials and server-provided CSRF headers only.
-- Accessibility: semantic landmarks, skip link, visible focus, labelled form controls, keyboard canvas controls, Escape-close dialog behavior, reduced-motion CSS, responsive layouts, and print styles.
-
-## Commands run
-
-| Command | Result |
-| --- | --- |
-| `npm run test -w frontend` | Passed: 4 tests (filtering, URL/slug validation, contact validation, categories). |
-| `npm test` | Passed: backend seed-integrity test. |
-| `npm install` | Passed with approved registry/cache access; workspace `package-lock.json` generated. |
-| `npm run build -w frontend` | Passed: Vite 6.4.6 production build; 1,610 modules transformed. |
-
-The production preview server started at `http://127.0.0.1:4173/`. Browser automation reset before it could attach, so viewport screenshots (360/768/1440), interactive browser tests, and visual confirmation in both themes remain required before release.
-
-## Backend dependencies still planned
-
-- `POST /api/contact`
-- `GET /api/admin/session`
-- `POST /api/admin/login`
-- `POST /api/admin/logout`
-- `GET`/`POST /api/admin/projects`
-- `PATCH`/`DELETE /api/admin/projects/:slug`
-- `GET /api/admin/messages`
-- `PATCH /api/admin/messages/:id`
-
-The implemented public API reads remain `GET /api/profile`, `GET /api/projects`, and `GET /api/health`. A PostgreSQL connection and seeded database are also required for live project rendering.
+Admin and contact routes are implemented in the current backend; their presence in this report does not imply that automated browser or database integration tests were run.
